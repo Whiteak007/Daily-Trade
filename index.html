@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NiftyTrader Pro | File-Based Trading Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dashboard">
+    <div class="header">
+        <div class="title">
+            <h1><i class="fas fa-chart-line"></i> NiftyTrader Pro</h1>
+            <p>File-based storage | Edit trade.js directly</p>
+        </div>
+        <div class="file-status">
+            <i class="fas fa-database"></i> Data Source: <strong>trade.js</strong>
+            <span id="tradeCountIndicator"></span>
+        </div>
+        <div class="lot-control">
+            <span>LOT SIZE</span>
+            <div class="lot-value" id="currentLotDisplay">1</div>
+            <div class="lot-buttons">
+                <button id="lotDecrease">-</button>
+                <button id="lotIncrease">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid-cards">
+        <div class="stat-card"><div class="stat-title">TOTAL TRADES</div><div class="stat-number" id="totalTradesCount">0</div></div>
+        <div class="stat-card"><div class="stat-title">NET PROFIT (₹)</div><div class="stat-number" id="netProfitAmount">₹0</div></div>
+        <div class="stat-card"><div class="stat-title">WIN RATIO</div><div class="stat-number" id="winRatio">0%</div></div>
+        <div class="stat-card"><div class="stat-title">TODAY'S P&L</div><div class="stat-number" id="todayPL">₹0</div></div>
+    </div>
+
+    <div class="trade-panel">
+        <div class="section-title"><i class="fas fa-plus-circle"></i> Add New Trade</div>
+        <div class="form-row">
+            <div class="input-group"><label>Date</label><input type="date" id="tradeDate"></div>
+            <div class="input-group"><label>Points (+/-)</label><input type="number" id="pointsInput" placeholder="e.g., 46 or -12"></div>
+            <div class="input-group"><label>Lot Size (optional)</label><input type="number" id="lotOverride" placeholder="Use global lot"></div>
+            <div class="input-group"><label>Notes</label><input type="text" id="tradeNote" placeholder="Strategy notes"></div>
+            <button class="btn-primary" id="addTradeBtn"><i class="fas fa-save"></i> Add Trade</button>
+        </div>
+        <div class="code-hint">
+            <i class="fas fa-code"></i> 💡 TIP: You can also edit <strong>trade.js</strong> file directly! Add/modify trades in the TRADES_DATABASE.trades array, then refresh the page.
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="trade-table">
+            <thead>
+                <tr><th>Date</th><th>Points</th><th>Lot</th><th>P&L (₹)</th><th>Notes</th><th>Action</th></tr>
+            </thead>
+            <tbody id="tradesTableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="charts-row">
+        <div class="chart-card"><div class="chart-title"><i class="fas fa-chart-bar"></i> Monthly P&L (₹)</div><canvas id="monthlyBarChart"></canvas></div>
+        <div class="chart-card"><div class="chart-title"><i class="fas fa-chart-pie"></i> Win/Loss Distribution</div><canvas id="winLossPieChart"></canvas></div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
